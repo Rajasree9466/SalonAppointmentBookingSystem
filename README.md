@@ -106,7 +106,7 @@ Before running the application, install the following:
 #### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Rajasree9466/SalonAppointmentBookingSystem.git
 ```
 
 Navigate to the project directory:
@@ -138,7 +138,7 @@ Activate the virtual environment on Windows:
 Install the required dependencies:
 
 ```bash
-pip install Flask Flask-CORS pymongo python-dotenv
+pip install -r requirements.txt
 ```
 
 Make sure MongoDB is running and the database connection settings are configured correctly.
@@ -160,7 +160,7 @@ http://127.0.0.1:5000
 Open a second terminal and navigate to the frontend directory:
 
 ```bash
-cd SalonAppointmentBookingSystem/frontend
+cd frontend
 ```
 
 Install the frontend dependencies:
@@ -198,7 +198,7 @@ The application uses the following collections:
 Appointments can have the following statuses:
 
 - **Confirmed:** The manager has accepted the appointment.
-- **Completed:** The service has been provided and.
+- **Completed:** The service has been provided successfully.
 - **Cancelled:** The appointment has been cancelled.
 
 ### 10. Future Improvements
@@ -215,4 +215,4 @@ The application can be enhanced further by introducing:
 
 Glow Like Moon Salon is designed to simplify the process of booking and managing salon appointments. Customers can comfortably select services and stylists, while managers can monitor bookings and manage appointment statuses through a dedicated dashboard.
 
-This project demonstrates the practical use of Vue.js, MongoDB and Python Flask, to develop a full-stack web application.
+This project demonstrates the practical use of Vue.js, MongoDB and Python Flask to develop a full-stack web application.
