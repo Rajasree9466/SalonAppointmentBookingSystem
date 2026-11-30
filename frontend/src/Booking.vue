@@ -3,11 +3,14 @@
 import { ref, onMounted } from 'vue'
 import api from './api'
 
+const emit = defineEmits(['salon-selected'])
+
 const salons = ref([])
 const services = ref([])
 const stylists = ref([])
 
 const salonId = ref('')
+const selectedSalonName = ref('')
 const serviceId = ref('')
 const stylistId = ref('')
 const date = ref('')
@@ -31,6 +34,16 @@ async function loadSalonDetails() {
 
   services.value = []
   stylists.value = []
+
+  message.value = ''
+  error.value = ''
+
+  const selectedSalon = salons.value.find(
+    salon => String(salon.id ?? salon._id) === String(salonId.value)
+  )
+
+  selectedSalonName.value = selectedSalon?.name || ''
+  emit('salon-selected', selectedSalonName.value)
 
   if (!salonId.value) return
 
@@ -79,7 +92,10 @@ async function bookAppointment() {
   <div class="container py-5">
     <div class="card shadow p-4 mx-auto" style="max-width: 600px;">
       <h2 class="text-center mb-2">Book Your Appointment 🌙</h2>
-      <p class="text-center text-muted">Glow Like Moon Salon</p>
+
+      <p class="text-center text-muted">
+        {{ selectedSalonName || 'Select your preferred salon' }}
+      </p>
 
       <form @submit.prevent="bookAppointment">
         <div class="mb-3">
@@ -91,7 +107,11 @@ async function bookAppointment() {
             required
           >
             <option value="">Choose a salon</option>
-            <option v-for="salon in salons" :key="salon.id" :value="salon.id">
+            <option
+              v-for="salon in salons"
+              :key="salon.id ?? salon._id"
+              :value="salon.id ?? salon._id"
+            >
               {{ salon.name }}
             </option>
           </select>
@@ -101,7 +121,11 @@ async function bookAppointment() {
           <label class="form-label">Select Service</label>
           <select v-model="serviceId" class="form-select" required>
             <option value="">Choose a service</option>
-            <option v-for="service in services" :key="service.id" :value="service.id">
+            <option
+              v-for="service in services"
+              :key="service.id"
+              :value="service.id"
+            >
               {{ service.name }} - ₹{{ service.price }} ({{ service.duration }} min)
             </option>
           </select>
@@ -111,7 +135,11 @@ async function bookAppointment() {
           <label class="form-label">Select Stylist</label>
           <select v-model="stylistId" class="form-select" required>
             <option value="">Choose a stylist</option>
-            <option v-for="stylist in stylists" :key="stylist.id" :value="stylist.id">
+            <option
+              v-for="stylist in stylists"
+              :key="stylist.id"
+              :value="stylist.id"
+            >
               {{ stylist.name }}
             </option>
           </select>

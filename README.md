@@ -63,13 +63,27 @@ The main goal of this project is to reduce manual appointment management and pro
 
 ### 4. Available Salon Services
 
-The application currently provides the following services:
+The application supports multiple salons, and each salon can offer its own services.
 
-| Service Name | Price |   Duration |
-| ------------ | ----: | ---------: |
-| Haircut      |  ₹500 | 30 minutes |
-| Hair Wash    |  ₹300 | 20 minutes |
-| Hair Spa     |  ₹800 | 45 minutes |
+**Glow Like Moon Salon**
+
+| Service   | Price |   Duration |
+| --------- | ----: | ---------: |
+| Haircut   |  ₹500 | 30 minutes |
+| Hair Wash |  ₹300 | 20 minutes |
+| Hair Spa  |  ₹800 | 45 minutes |
+
+**Velvet Touch Studio**
+
+| Service   | Price |   Duration |
+| --------- | ----: | ---------: |
+| Haircut   |  ₹500 | 30 minutes |
+| Hair Wash |  ₹300 | 20 minutes |
+| Hair Spa  |  ₹800 | 45 minutes |
+| Pedicure  |  ₹600 | 45 minutes |
+| Manicure  |  ₹400 | 30 minutes |
+
+Customers see the services associated with the salon they select.
 
 ### 5. Project Structure
 

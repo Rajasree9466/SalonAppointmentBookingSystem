@@ -52,7 +52,8 @@ async function submitForm() {
 <template>
   <div class="container py-5">
     <div class="card shadow mx-auto p-4" style="max-width: 450px;">
-      <h2 class="text-center mb-2">Glow Like Moon Salon 🌙</h2>
+      <h2 class="text-center mb-2">Welcome to Our Salon 💇‍♀️</h2>
+
       <p class="text-center text-muted">
         {{ isLogin ? 'Welcome Back!' : 'Create Your Account' }}
       </p>
@@ -70,7 +71,13 @@ async function submitForm() {
 
         <div class="mb-3">
           <label class="form-label">Password</label>
-          <input v-model="password" type="password" class="form-control" minlength="8" required />
+          <input
+            v-model="password"
+            type="password"
+            class="form-control"
+            minlength="8"
+            required
+          />
         </div>
 
         <div v-if="!isLogin" class="mb-3">
@@ -89,14 +96,22 @@ async function submitForm() {
         <p v-if="message" class="text-success">{{ message }}</p>
         <p v-if="error" class="text-danger">{{ error }}</p>
 
-        <button class="btn btn-primary w-100" type="submit" :disabled="loading">
+        <button
+          class="btn btn-primary w-100"
+          type="submit"
+          :disabled="loading"
+        >
           {{ loading ? 'Please wait...' : (isLogin ? 'Login' : 'Register') }}
         </button>
       </form>
 
       <p class="text-center mt-3 mb-0">
         {{ isLogin ? "Don't have an account?" : 'Already have an account?' }}
-        <a href="#" @click.prevent="isLogin = !isLogin; message = ''; error = ''">
+
+        <a
+          href="#"
+          @click.prevent="isLogin = !isLogin; message = ''; error = ''"
+        >
           {{ isLogin ? 'Register' : 'Login' }}
         </a>
       </p>

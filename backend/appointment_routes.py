@@ -2,8 +2,10 @@
 from flask import Blueprint, request, jsonify
 from bson import ObjectId
 from functools import wraps
+
 from db import appointments, salons, services, stylists, users
 from auth import decode_token
+
 
 appointment_bp = Blueprint(
     "appointments", __name__, url_prefix="/api/appointments"
@@ -17,15 +19,21 @@ def token_required(manager_only=False):
             token = request.headers.get("Authorization", "")
 
             if not token.startswith("Bearer "):
-                return jsonify({"error": "Authentication required"}), 401
+                return jsonify({
+                    "error": "Authentication required"
+                }), 401
 
             try:
                 user = decode_token(token.split(" ", 1)[1])
             except Exception:
-                return jsonify({"error": "Invalid or expired token"}), 401
+                return jsonify({
+                    "error": "Invalid or expired token"
+                }), 401
 
             if manager_only and user.get("role") != "manager":
-                return jsonify({"error": "Manager access required"}), 403
+                return jsonify({
+                    "error": "Manager access required"
+                }), 403
 
             return function(user, *args, **kwargs)
 
@@ -60,12 +68,15 @@ def create_appointment(user):
         salon_oid = ObjectId(salon_id)
         service_oid = ObjectId(service_id)
         stylist_oid = ObjectId(stylist_id)
+        customer_oid = ObjectId(user["user_id"])
     except Exception:
         return jsonify({
-            "error": "Invalid salon, service or stylist ID"
+            "error": "Invalid booking ID"
         }), 400
 
-    salon = salons.find_one({"_id": salon_oid})
+    salon = salons.find_one({
+        "_id": salon_oid
+    })
 
     service = services.find_one({
         "_id": service_oid,
@@ -95,7 +106,7 @@ def create_appointment(user):
         }), 409
 
     appointment = {
-        "customer_id": ObjectId(user["user_id"]),
+        "customer_id": customer_oid,
         "salon_id": salon_oid,
         "service_id": service_oid,
         "stylist_id": stylist_oid,
@@ -117,12 +128,16 @@ def create_appointment(user):
 @token_required()
 def get_appointments(user):
 
-    print("GET APPOINTMENTS WITH NAMES FUNCTION RUNNING")
-
     if user.get("role") == "manager":
+        if not ObjectId.is_valid(user.get("salon_id", "")):
+            return jsonify({
+                "error": "Invalid manager salon ID"
+            }), 400
+
         query = {
             "salon_id": ObjectId(user["salon_id"])
         }
+
     else:
         query = {
             "customer_id": ObjectId(user["user_id"])
@@ -167,8 +182,6 @@ def get_appointments(user):
             "customer_name": customer.get("name", "N/A") if customer else "N/A"
         })
 
-    print("APPOINTMENT RESULT:", result)
-
     return jsonify(result), 200
 
 
@@ -196,21 +209,48 @@ def update_status(user, appointment_id):
             "error": "Invalid appointment ID"
         }), 400
 
+    if not ObjectId.is_valid(user.get("salon_id", "")):
+        return jsonify({
+            "error": "Invalid manager salon ID"
+        }), 400
+
+    appointment_filter = {
+        "_id": ObjectId(appointment_id),
+        "salon_id": ObjectId(user["salon_id"])
+    }
+
     result = appointments.update_one(
+        appointment_filter,
         {
-            "_id": ObjectId(appointment_id),
-            "salon_id": ObjectId(user["salon_id"])
-        },
-        {
-            "$set": {"status": status}
+            "$set": {
+                "status": status
+            }
         }
     )
 
-    if result.matched_count == 0:
+    saved_appointment = appointments.find_one(
+        appointment_filter
+    )
+
+    print("Requested status:", status)
+    print("Matched documents:", result.matched_count)
+    print("Modified documents:", result.modified_count)
+    print(
+        "Saved database status:",
+        saved_appointment.get("status") if saved_appointment else "Not found"
+    )
+
+    if not saved_appointment:
         return jsonify({
             "error": "Appointment not found"
         }), 404
 
+    if saved_appointment.get("status") != status:
+        return jsonify({
+            "error": "Appointment status was not saved correctly"
+        }), 500
+
     return jsonify({
-        "message": "Appointment status updated"
+        "message": "Appointment status updated successfully",
+        "status": saved_appointment["status"]
     }), 200

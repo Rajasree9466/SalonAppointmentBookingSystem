@@ -52,7 +52,9 @@ def get_services(salon_id):
 
     result = []
 
-    for service in services.find({"salon_id": ObjectId(salon_id)}):
+    for service in services.find({
+        "salon_id": ObjectId(salon_id)
+    }):
         result.append({
             "id": str(service["_id"]),
             "name": service["name"],
@@ -71,7 +73,9 @@ def add_service(user, salon_id):
         return jsonify({"error": "Invalid salon ID"}), 400
 
     if user.get("salon_id") != salon_id:
-        return jsonify({"error": "You can only manage your own salon"}), 403
+        return jsonify({
+            "error": "You can only manage your own salon"
+        }), 403
 
     data = request.get_json() or {}
 
@@ -80,19 +84,25 @@ def add_service(user, salon_id):
     duration = data.get("duration")
 
     if not name or price is None or duration is None:
-        return jsonify({"error": "Name, price and duration are required"}), 400
+        return jsonify({
+            "error": "Name, price and duration are required"
+        }), 400
 
     try:
         price = float(price)
         duration = int(duration)
     except (ValueError, TypeError):
-        return jsonify({"error": "Price and duration must be valid numbers"}), 400
+        return jsonify({
+            "error": "Price and duration must be valid numbers"
+        }), 400
 
     if price <= 0 or duration <= 0:
-        return jsonify({"error": "Price and duration must be greater than zero"}), 400
+        return jsonify({
+            "error": "Price and duration must be greater than zero"
+        }), 400
 
     service = {
-        "salon_id": salon_id,
+        "salon_id": ObjectId(salon_id),
         "name": name,
         "price": price,
         "duration": duration
@@ -114,13 +124,17 @@ def add_stylist(user, salon_id):
         return jsonify({"error": "Invalid salon ID"}), 400
 
     if user.get("salon_id") != salon_id:
-        return jsonify({"error": "You can only manage your own salon"}), 403
+        return jsonify({
+            "error": "You can only manage your own salon"
+        }), 403
 
     data = request.get_json() or {}
     name = data.get("name", "").strip()
 
     if not name:
-        return jsonify({"error": "Stylist name is required"}), 400
+        return jsonify({
+            "error": "Stylist name is required"
+        }), 400
 
     stylist = {
         "salon_id": salon_id,
@@ -143,7 +157,9 @@ def get_stylists(salon_id):
 
     result = []
 
-    for stylist in stylists.find({"salon_id": salon_id}):
+    for stylist in stylists.find({
+        "salon_id": salon_id
+    }):
         result.append({
             "id": str(stylist["_id"]),
             "name": stylist["name"]
