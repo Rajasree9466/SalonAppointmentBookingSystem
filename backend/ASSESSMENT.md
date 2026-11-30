@@ -1,309 +1,637 @@
+# SOFTWARE ENGINEER INTERNSHIP ASSESSMENT
+
 # Salon Appointment Booking System
 
-## Software Engineer Internship Assessment
+## Multi-Salon Appointment Booking and Management Platform
 
-**Project Name:** Glow Like Moon Salon  
+**Salons Included:**
+
+1. Glow Like Moon Salon 🌙
+2. Velvet Touch Studio
+
+**Developer:** Rajasree  
 **Technology Stack:** Vue.js, Flask, Python, MongoDB, Bootstrap 5  
-**Developer:** Rajasree
+**Project Type:** Full-Stack Web Application
 
 ---
 
 # Part A – Problem Understanding
 
-## 1. Problem Statement
+## 1. Project Introduction
 
-Many salons manage customer appointments manually through phone calls, messages, or physical registers. This process can lead to scheduling conflicts, incorrect records, and difficulty tracking appointments.
+Managing appointments manually can become difficult when salons receive bookings from multiple customers. Customers may need to contact a salon to ask about services, available stylists, and appointment timings. Salon staff may also find it challenging to maintain booking records and handle appointment changes.
 
-The Salon Appointment Booking System provides an online platform where customers can book appointments and salon managers can manage bookings efficiently.
+To make this process more organised, I developed a web-based Salon Appointment Booking System that supports multiple salons through one application.
 
-## 2. User Types
+The application currently includes two salons:
 
-### Customer
+- **Glow Like Moon Salon**
+- **Velvet Touch Studio**
 
-- Register and log in to the application.
-- View available salons.
-- Select services and preferred stylists.
-- Choose appointment dates and times.
-- Book appointments online.
-- View their appointment history and status.
+Customers can select either salon, explore its services, choose a stylist, and book an appointment. Salon managers have a separate dashboard where they can view and manage appointments belonging to their respective salons.
 
-### Salon Manager
+The main objective is to provide customers with a convenient booking process and help salon managers maintain appointment information in an organised way.
 
-- Log in to the manager dashboard.
-- View appointments belonging to their salon.
-- Search appointments.
-- Filter appointments by date and stylist.
+## 2. Application Users
+
+The application supports two main user roles.
+
+### 2.1 Customer
+
+Customers can:
+
+- Register for a new account.
+- Log in using their credentials.
+- View the available salons.
+- Select Glow Like Moon Salon or Velvet Touch Studio.
+- Browse services offered by the selected salon.
+- Choose a preferred stylist.
+- Select an appointment date and time.
+- Book an appointment.
+- View their own appointment records.
+- Check appointment statuses.
+
+### 2.2 Salon Manager
+
+Managers can:
+
+- Log in through the manager interface.
+- Open their salon's dashboard.
+- View appointments associated with their salon.
+- View appointment summary information.
+- Search for appointment records.
+- Apply available filters.
 - View appointments by status.
 - Update appointment statuses.
 
-## 3. Why Online Booking?
+## 3. Salons and Available Services
 
-- Reduces manual appointment management.
-- Makes booking more convenient for customers.
-- Helps avoid scheduling conflicts.
-- Improves appointment tracking.
-- Saves time for salon managers.
+The application contains two salons with their respective service information.
+
+### 3.1 Glow Like Moon Salon
+
+| Service   | Price |   Duration |
+| --------- | ----: | ---------: |
+| Haircut   |  ₹500 | 30 minutes |
+| Hair Wash |  ₹300 | 20 minutes |
+| Hair Spa  |  ₹800 | 45 minutes |
+
+### 3.2 Velvet Touch Studio
+
+| Service   | Price |   Duration |
+| --------- | ----: | ---------: |
+| Haircut   |  ₹500 | 30 minutes |
+| Hair Wash |  ₹300 | 20 minutes |
+| Hair Spa  |  ₹800 | 45 minutes |
+| Pedicure  |  ₹600 | 45 minutes |
+| Manicure  |  ₹400 | 30 minutes |
+
+Customers can select a salon and choose from the services available for that salon.
+
+## 4. Purpose and Benefits
+
+The application is intended to improve the way salon appointments are handled.
+
+Its main benefits include:
+
+- Customers can make appointments online.
+- Customers can choose between two salons.
+- Customers can select their preferred service and stylist.
+- Appointment information is maintained digitally.
+- Managers can access booking information through a dashboard.
+- Search and filtering help managers locate appointments.
+- Separate user roles help organise customer and manager access.
+- Multiple salons can be managed through one application.
 
 ---
 
-# Part B – Application Workflow
+# Part B – Application Workflow and Diagrams
 
 ## 1. Customer Registration and Login
 
-1. Customer opens the application.
-2. Customer selects the registration option.
-3. Customer enters the required details.
-4. Backend validates the information.
-5. Customer account is created.
-6. Customer logs in using their credentials.
-7. Backend verifies the credentials and provides authentication.
-8. Customer accesses the booking dashboard.
+Customers need an account to use the booking features.
+
+A new customer can register by entering the required information. After registration, the customer can log in using their account credentials.
+
+The application processes the submitted information and provides access after successful authentication.
+
+### Workflow Steps
+
+1. The customer opens the application.
+2. The customer chooses the registration or login option.
+3. A new customer enters the required registration details.
+4. The application processes the registration information.
+5. After successful registration, the customer proceeds to the login page.
+6. The customer enters their credentials.
+7. The application verifies the submitted details.
+8. After successful login, the customer dashboard is displayed.
+9. If the credentials are incorrect, an error message is displayed.
+
+### Customer Registration and Login Diagram
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Open Application]
+    B --> C{Account Exists?}
+    C -- No --> D[Enter Registration Details]
+    D --> E[Validate Information]
+    E --> F{Information Valid?}
+    F -- No --> D
+    F -- Yes --> G[Create Customer Account]
+    G --> H[Open Login Page]
+    C -- Yes --> H
+    H --> I[Enter Login Credentials]
+    I --> J{Credentials Correct?}
+    J -- No --> K[Display Login Error]
+    K --> I
+    J -- Yes --> L[Open Customer Dashboard]
+    L --> M([End])
+```
 
 ## 2. Customer Appointment Booking
 
-1. Customer logs in.
-2. Customer selects a salon.
-3. Available services and stylists are displayed.
-4. Customer selects a service and stylist.
-5. Customer selects a date and time.
-6. Backend validates the booking details.
-7. Backend checks whether the selected stylist's time slot is already booked.
-8. If available, the appointment is stored in MongoDB.
-9. Customer receives a booking confirmation.
-10. Appointment appears under My Appointments.
+The booking process allows customers to choose a salon, service, stylist, date, and time.
 
-## 3. Manager Login and Appointment Management
+The application checks the selected appointment slot before saving the booking.
 
-1. Manager logs in using manager credentials.
-2. Backend verifies the manager's identity and role.
-3. Manager dashboard displays appointments belonging to the manager's salon.
-4. Manager can search and filter appointments.
-5. Manager can view appointment details.
-6. Manager can update appointment status.
-7. Updated status is saved in MongoDB and reflected in the customer dashboard.
+### Workflow Steps
 
-## 4. Appointment Statuses
+1. The customer logs in to the application.
+2. The customer opens the booking page.
+3. The customer selects Glow Like Moon Salon or Velvet Touch Studio.
+4. The customer selects a service offered by that salon.
+5. The customer chooses a preferred stylist.
+6. The customer selects an appointment date and time.
+7. The application checks the selected time slot.
+8. If the slot is unavailable, the customer selects another time.
+9. If the slot is available, the appointment information is saved.
+10. The customer can view the booking in the My Appointments section.
 
-- **Confirmed:** Appointment is successfully booked.
-- **Completed:** Customer's appointment has been completed.
-- **Cancelled:** Appointment has been cancelled.
+### Appointment Booking Diagram
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Open Booking Page]
+    B --> C[Select Salon]
+    C --> D[Select Salon Service]
+    D --> E[Choose Stylist]
+    E --> F[Choose Appointment Date and Time]
+    F --> G[Check Slot Availability]
+    G --> H{Slot Available?}
+    H -- No --> I[Display Unavailable Message]
+    I --> F
+    H -- Yes --> J[Save Appointment]
+    J --> K[Display Booking Information]
+    K --> L[View My Appointments]
+    L --> M([End])
+```
+
+## 3. Manager Login and Appointment Viewing
+
+The manager interface is separate from the customer interface.
+
+After a manager logs in, the application verifies the account and retrieves appointment information associated with the manager's salon.
+
+### Workflow Steps
+
+1. The manager opens the manager login page.
+2. The manager enters login credentials.
+3. The application verifies the submitted information.
+4. The application checks the manager's role.
+5. The manager dashboard opens after successful verification.
+6. The application retrieves appointments belonging to the manager's salon.
+7. The manager can view appointment information.
+8. The manager can search and filter appointment records.
+
+### Manager Dashboard Diagram
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Open Manager Login]
+    B --> C[Enter Login Details]
+    C --> D[Verify Credentials]
+    D --> E{Valid Manager Account?}
+    E -- No --> F[Display Error Message]
+    F --> B
+    E -- Yes --> G[Identify Manager Salon]
+    G --> H[Retrieve Salon Appointments]
+    H --> I[Open Manager Dashboard]
+    I --> J[Display Appointment Information]
+    J --> K[Search or Apply Filters]
+    K --> L[Display Matching Records]
+    L --> M([End])
+```
+
+## 4. Manager Appointment Status Update
+
+Managers can update the status of an appointment based on its progress.
+
+The available statuses include Confirmed, Completed, and Cancelled.
+
+### Workflow Steps
+
+1. The manager opens the appointment dashboard.
+2. The manager selects an appointment.
+3. The manager chooses the required status.
+4. The application receives the update request.
+5. The application checks the manager's access.
+6. If the request is valid, the appointment status is updated.
+7. The dashboard displays the latest appointment information.
+
+### Appointment Status Update Diagram
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Open Appointment Dashboard]
+    B --> C[Select Appointment]
+    C --> D[Choose New Status]
+    D --> E[Submit Update Request]
+    E --> F[Verify Manager Access]
+    F --> G{Access Allowed?}
+    G -- No --> H[Display Access Error]
+    G -- Yes --> I[Validate New Status]
+    I --> J[Update Appointment Information]
+    J --> K[Refresh Dashboard]
+    K --> L([End])
+```
+
+## 5. Appointment Status Information
+
+The application uses the following appointment statuses:
+
+| Status    | Description                         |
+| --------- | ----------------------------------- |
+| Confirmed | The appointment has been confirmed. |
+| Completed | The appointment has been completed. |
+| Cancelled | The appointment has been cancelled. |
 
 ---
 
-# Part C – System Architecture and Technical Design
+# Part C – Technical Design
 
 ## 1. Technology Stack
 
-| Technology   | Purpose                    |
-| ------------ | -------------------------- |
-| Vue.js       | Frontend development       |
-| HTML and CSS | Page structure and styling |
-| Bootstrap 5  | Responsive user interface  |
-| JavaScript   | Frontend functionality     |
-| Python       | Backend programming        |
-| Flask        | REST API development       |
-| MongoDB      | Database                   |
-| Axios        | Frontend API communication |
+The project uses the following technologies.
 
-## 2. System Architecture
+| Technology  | Purpose                                |
+| ----------- | -------------------------------------- |
+| Vue.js      | Frontend development                   |
+| Python      | Backend programming                    |
+| Flask       | Backend API development                |
+| MongoDB     | Database management                    |
+| Bootstrap 5 | Responsive interface styling           |
+| Axios       | Frontend and backend communication     |
+| Vite        | Frontend development and build process |
 
-The application follows a client-server architecture.
+## 2. Reasons for Selecting These Technologies
 
-**Frontend:** Vue.js provides the customer booking interface and manager dashboard.
+### Vue.js
 
-**Backend:** Flask handles authentication, booking requests, appointment management, and validation.
+Vue.js is used to build the frontend interface. Its component-based structure helps organise different pages and application features.
 
-**Database:** MongoDB stores users, salons, services, stylists, and appointments.
+### Python and Flask
 
-**Communication:** Axios sends HTTP requests from the frontend to the Flask backend.
+Python is used to implement backend operations. Flask provides a lightweight framework for creating API routes and handling requests from the frontend.
 
-## 3. Database Design
+### MongoDB
 
-The application uses the following collections:
+MongoDB stores the information required by the application. Its document-based structure is used for storing users, salons, services, stylists, and appointments.
 
-### Users
+### Bootstrap 5
 
-Stores customer and manager account information.
+Bootstrap 5 helps create the application's layout and styling. Responsive design features help the interface adapt to different screen sizes.
 
-Important fields:
+### Axios
 
-- Name
-- Email
-- Password (stored securely as a hash)
-- Role
-- Salon ID for managers
+Axios is used to send HTTP requests from the Vue.js frontend to the Flask backend.
 
-### Salons
+### Vite
 
-Stores salon information.
+Vite is used to run the frontend development server and generate the production build.
 
-Important fields:
+## 3. Application Architecture
 
-- Salon ID
-- Salon name
-- Manager email
+The application is organised into three main layers.
 
-### Services
+### 3.1 Frontend Layer
 
-Stores services offered by salons.
+The frontend is developed using Vue.js.
 
-Important fields:
+It provides:
 
-- Service ID
-- Salon ID
-- Service name
-- Price
-- Duration
+- Customer registration and login pages.
+- Customer booking pages.
+- Salon and service selection.
+- My Appointments page.
+- Manager login.
+- Manager dashboard.
+- Appointment search and filtering.
 
-### Stylists
+### 3.2 Backend Layer
 
-Stores salon stylist information.
+The backend is developed using Python and Flask.
 
-Important fields:
+It is responsible for:
 
-- Stylist ID
-- Salon ID
-- Stylist name
+- Receiving frontend requests.
+- Processing application operations.
+- Handling authentication.
+- Checking user roles and permissions.
+- Managing appointment operations.
+- Communicating with MongoDB.
 
-### Appointments
+### 3.3 Database Layer
 
-Stores customer booking information.
+MongoDB stores the application's information.
 
-Important fields:
+The database contains separate collections for users, salons, services, stylists, and appointments.
 
-- Appointment ID
-- Customer ID
-- Salon ID
-- Service ID
-- Stylist ID
-- Date
-- Time
-- Status
+### General Request Flow
 
-## 4. API Design
+1. A user performs an action in the frontend.
+2. Axios sends the request to the Flask backend.
+3. Flask processes the request.
+4. The backend communicates with MongoDB when data needs to be retrieved or changed.
+5. The backend sends a response.
+6. The frontend displays the result.
 
-The backend provides REST API endpoints for the following operations:
+## 4. Database Design
 
-| Endpoint                        | Method | Purpose                                   |
-| ------------------------------- | ------ | ----------------------------------------- |
-| `/api/appointments`             | POST   | Create appointment                        |
-| `/api/appointments`             | GET    | Retrieve customer or manager appointments |
-| `/api/appointments/<id>/status` | PATCH  | Update appointment status                 |
-| `/api/salons`                   | GET    | Retrieve available salons                 |
-| `/api/salons/<id>/services`     | GET    | Retrieve salon services                   |
-| `/api/salons/<id>/stylists`     | GET    | Retrieve salon stylists                   |
+The application uses MongoDB collections to organise its data.
 
-Authentication endpoints are also provided for user registration and login.
+### 4.1 Users Collection
 
-## 5. Authentication and Authorization
+This collection stores customer and manager account information.
 
-- Users register and log in using their credentials.
-- Passwords are stored securely using password hashing.
-- Authentication tokens are used for protected API requests.
-- Customer and manager roles have different permissions.
-- Only managers can update appointment statuses.
-- Managers can access appointments belonging to their own salon.
+Typical information includes:
 
-## 6. Double Booking Prevention
+- User identifier.
+- Name.
+- Email address.
+- Password information.
+- User role.
+- Salon association for managers, where applicable.
 
-Before creating an appointment, the backend checks whether the selected stylist already has an appointment at the same date and time.
+### 4.2 Salons Collection
 
-If the time slot is occupied and the existing appointment is not cancelled, the system rejects the new booking.
+This collection stores information about the available salons.
 
-This helps prevent duplicate bookings.
+Typical information includes:
 
-## 7. User Interface and Responsiveness
+- Salon identifier.
+- Salon name.
+- Other salon details.
 
-The application uses Vue.js and Bootstrap 5 to provide a simple and responsive interface.
+The two salons currently included are:
 
-The layout supports desktop and mobile screens. Forms, dashboard cards, filters, and appointment tables are organized to make the application easy to use.
+- Glow Like Moon Salon.
+- Velvet Touch Studio.
+
+### 4.3 Services Collection
+
+This collection stores the services offered by each salon.
+
+Typical information includes:
+
+- Service identifier.
+- Salon identifier.
+- Service name.
+- Service price.
+- Service duration.
+
+### 4.4 Stylists Collection
+
+This collection stores information about salon stylists.
+
+Typical information includes:
+
+- Stylist identifier.
+- Salon identifier.
+- Stylist name.
+
+### 4.5 Appointments Collection
+
+This collection stores customer booking details.
+
+Typical information includes:
+
+- Appointment identifier.
+- Customer identifier.
+- Salon identifier.
+- Service identifier.
+- Stylist identifier.
+- Appointment date.
+- Appointment time.
+- Appointment status.
+
+The identifiers allow the application to connect appointments with their related customer, salon, service, and stylist records.
+
+## 5. Backend API Design
+
+The Flask backend provides API operations used by the frontend.
+
+The main operations include:
+
+- Customer registration.
+- Customer login.
+- Manager login.
+- Retrieving salon information.
+- Retrieving services.
+- Retrieving stylists.
+- Creating appointments.
+- Retrieving customer appointments.
+- Retrieving manager appointment information.
+- Searching and filtering appointments.
+- Updating appointment statuses.
+
+The frontend communicates with these backend operations using HTTP requests.
+
+## 6. Authentication and Role-Based Access
+
+The application separates customers and managers using different user roles.
+
+Customers use their accounts to access booking features and view their own appointment information.
+
+Managers use the manager interface to view and manage appointments associated with their salon.
+
+Authentication and role checks are handled by the backend for protected operations. The manager's salon association is also important for restricting access to the correct salon's information.
+
+## 7. Appointment Availability
+
+Appointment availability is an important part of the booking process.
+
+Before an appointment is saved, the application needs to check whether the selected stylist and time slot are already occupied.
+
+This check helps reduce conflicting bookings. Availability should also be enforced by the backend because frontend validation alone cannot prevent conflicting requests.
+
+## 8. User Interface and Responsiveness
+
+The application has separate interfaces for customers and managers.
+
+The customer interface focuses on registration, login, salon selection, service selection, stylist selection, and appointment booking.
+
+The manager interface focuses on appointment summaries, appointment lists, searching, filtering, and status updates.
+
+Bootstrap 5 and custom CSS are used to support different screen sizes and make the interface usable on desktop and mobile devices.
 
 ---
 
-# Part D – Implemented Modules and Features
+# Part D – Functional Modules
 
-## 1. Authentication Module
+## 1. Customer Module
 
-- Customer registration and login.
-- Manager registration and login.
-- Role-based access.
+The customer module provides the main booking features.
 
-## 2. Customer Module
+Its functionality includes:
 
-- Salon selection.
-- Service selection.
-- Stylist selection.
-- Appointment date and time selection.
-- Appointment booking.
-- My Appointments page.
+- Customer registration.
+- Customer login.
+- Viewing available salons.
+- Selecting a salon.
+- Viewing available services.
+- Selecting a stylist.
+- Choosing appointment dates and times.
+- Creating appointments.
+- Viewing personal appointment records.
 
-## 3. Manager Module
+## 2. Manager Module
 
-- Manager dashboard.
-- Appointment summary cards.
-- Appointment listing.
-- Customer and service information.
-- Search functionality.
-- Date and stylist filters.
-- Status-based tabs.
-- Appointment status updates.
+The manager module provides appointment management features.
+
+Its functionality includes:
+
+- Manager login.
+- Accessing the manager dashboard.
+- Viewing salon appointments.
+- Viewing appointment summary information.
+- Searching appointment records.
+- Applying filters.
+- Viewing appointment status categories.
+- Updating appointment statuses.
+
+## 3. Backend Module
+
+The backend handles API requests and application logic.
+
+Its responsibilities include:
+
+- Processing frontend requests.
+- Handling authentication.
+- Checking user roles.
+- Managing appointment operations.
+- Communicating with MongoDB.
+- Returning responses to the frontend.
 
 ## 4. Database Module
 
-- MongoDB collections for application data.
-- Relationships between salons, services, stylists, users, and appointments.
-- Storage and retrieval of appointment information.
+The database module stores the information used by the application.
+
+It uses separate collections for:
+
+- Users.
+- Salons.
+- Services.
+- Stylists.
+- Appointments.
+
+## 5. Frontend and Backend Integration
+
+The Vue.js frontend communicates with the Flask backend through Axios.
+
+When customers book appointments or managers update appointment information, the frontend sends requests to the backend.
+
+The backend processes the requests and returns responses that the frontend uses to update the displayed information.
 
 ---
 
 # Part E – Testing and Validation
 
-The following test cases are relevant to the application.
+## 1. Purpose of Testing
 
-| Test Case                                | Expected Result                  |
-| ---------------------------------------- | -------------------------------- |
-| Customer registration with valid details | Account created                  |
-| Login with valid credentials             | User logged in                   |
-| Login with incorrect credentials         | Error displayed                  |
-| Booking with missing fields              | Validation error                 |
-| Booking an occupied stylist time slot    | Booking rejected                 |
-| Successful appointment booking           | Appointment saved                |
-| Customer views appointments              | Own appointments displayed       |
-| Manager views appointments               | Own salon appointments displayed |
-| Manager updates status                   | Status saved in database         |
-| Customer checks updated status           | Updated status displayed         |
-| Search appointments                      | Matching results displayed       |
-| Filter by date and stylist               | Matching appointments displayed  |
-| No matching appointments                 | No appointments found message    |
+Testing helps determine whether the application behaves correctly when users perform different operations.
 
-## Testing Performed
+The application needs to be checked with valid information, incorrect information, different user roles, appointment conflicts, and different screen sizes.
 
-The following functionality has been tested during development:
+## 2. Functional Test Cases
 
-- Customer login and booking flow.
-- Selection of different salons, services, and stylists.
-- Customer appointment listing.
-- Manager dashboard and appointment listing.
-- Manager appointment status update.
-- Updated appointment status reflected in the customer dashboard.
-- Manager dashboard summary counts after status update.
+| No. | Test Scenario                              | Expected Result                                                          |
+| --- | ------------------------------------------ | ------------------------------------------------------------------------ |
+| 1   | Register a new customer                    | A new account should be created.                                         |
+| 2   | Register using an existing email           | Duplicate registration should be rejected.                               |
+| 3   | Log in with correct credentials            | The appropriate dashboard should open.                                   |
+| 4   | Log in with incorrect credentials          | Access should be denied.                                                 |
+| 5   | Open the salon selection page              | Both available salons should be displayed.                               |
+| 6   | Select Glow Like Moon Salon                | Services associated with that salon should be displayed.                 |
+| 7   | Select Velvet Touch Studio                 | Services associated with that salon should be displayed.                 |
+| 8   | Select a service and stylist               | The selected information should be used in the booking process.          |
+| 9   | Book an available appointment              | The appointment should be saved.                                         |
+| 10  | Try booking an occupied stylist time slot  | The duplicate booking should be rejected.                                |
+| 11  | Open My Appointments                       | The customer's appointment records should be displayed.                  |
+| 12  | Log in as a salon manager                  | The manager dashboard should open.                                       |
+| 13  | View appointments as a manager             | Appointments belonging to that manager's salon should be displayed.      |
+| 14  | Try accessing another salon's appointments | Unauthorised access should be prevented.                                 |
+| 15  | Update an appointment status               | The updated status should be displayed.                                  |
+| 16  | View appointments when no records exist    | An appropriate empty-state message should appear.                        |
+| 17  | Open the application on a smaller screen   | The interface should remain usable without unwanted horizontal overflow. |
+| 18  | Cancel an appointment                      | The appointment should display the Cancelled status.                     |
 
-Other validation and edge-case tests should be completed as part of final verification.
+## 3. Verification Performed During Development
+
+The following development operations and checks were performed:
+
+- Customer registration and login were tested.
+- Salon selection was tested.
+- Service and stylist selection were tested.
+- Customer appointment booking was tested.
+- The My Appointments page was tested.
+- The manager dashboard was tested.
+- Appointment listing was tested.
+- Appointment status updating was tested.
+- The frontend production build completed successfully.
+- The Python compilation check completed without reported syntax errors.
+
+The remaining edge cases in the test table should be verified separately before submission. A test should only be marked as successful after its result has been checked.
+
+## 4. Error Handling
+
+The application should provide clear feedback when an operation cannot be completed.
+
+Examples include:
+
+- Incorrect login information.
+- Invalid registration details.
+- Missing booking information.
+- Unavailable appointment time.
+- Unauthorised access.
+- Unsuccessful appointment updates.
+
+Clear error messages help users understand the problem and decide what to do next.
 
 ---
 
 # Conclusion
 
-The Salon Appointment Booking System provides an online solution for salon appointment scheduling and management.
+The Salon Appointment Booking System is a full-stack web application developed to make appointment management more convenient for customers and salon managers.
 
-It allows customers to book appointments conveniently and enables managers to manage appointments through a separate dashboard.
+The application currently supports two salons: Glow Like Moon Salon and Velvet Touch Studio.
 
-The project demonstrates the use of frontend development, backend API development, database integration, authentication, role-based access control, and responsive UI design.
+Customers can register, log in, choose a salon, select services and stylists, book appointments, and view their booking information.
 
-**Future Improvements:**
+Salon managers have a separate dashboard where they can view appointments, search and filter records, and update appointment statuses.
+
+Developing this project provided practical experience in frontend development, backend API creation, database integration, authentication, and application testing.
+
+It also demonstrated how Vue.js, Python, Flask, and MongoDB can be used together to develop a web-based application.
+
+## Future Improvements
+
+The application can be extended with additional features in future versions, such as:
 
 - Online payment integration.
-- Appointment reminders.
-- Customer reviews and ratings.
-- Advanced appointment scheduling.
-- Email and SMS notifications.
+- Email and SMS appointment notifications.
+- Appointment rescheduling.
+- Calendar-based appointment management.
+- More detailed reports for salon managers.
+- Cloud deployment.
+
+These features can be considered as future improvements to the existing application.
