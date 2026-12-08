@@ -1,4 +1,3 @@
-# Glow Like Moon Salon 🌙
 
 ## Salon Appointment Booking System
 
